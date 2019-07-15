@@ -12,7 +12,7 @@ I was having trouble getting CERN CentOS 7 to install with all the correct packa
 8. Begin the installation. You will then set the root password, and create users.
 
 # Software Installation
-## uHAL Installation
+## uHAL
 The DAQ software relies heavily on [IPBus](https://ipbus.web.cern.ch/ipbus/), a library to communicate with FPGA-based hardware over Ethernet. The IPBus software is installed as the uHAL library. I will lay out the instructions given on the [installation page](https://ipbus.web.cern.ch/ipbus/doc/user/html/software/installation.html) of their User's Guide.
 
 First, we make sure there are no previous uhal versions installed: 
