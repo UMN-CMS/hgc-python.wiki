@@ -10,3 +10,26 @@ I was having trouble getting CERN CentOS 7 to install with all the correct packa
 6. Setup the Installation Destination. Select the desired install disk, and reclaim space if necessary.
 7. Choose the Software Selection. You want a "GNOME Desktop" basic environment. Make sure you also install the "Development Tools" add-on. The others are optional, but CERN EOS and CVMFS can be useful if you want access to those storage areas.
 8. Begin the installation. You will then set the root password, and create users.
+
+# Software Installation
+## uHAL Installation
+The DAQ software relies heavily on [IPBus](https://ipbus.web.cern.ch/ipbus/), a library to communicate with FPGA-based hardware over Ethernet. The IPBus software is installed as the uHAL library. I will lay out the instructions given on the [installation page](https://ipbus.web.cern.ch/ipbus/doc/user/html/software/installation.html) of their User's Guide.
+
+First, we make sure there are no previous uhal versions installed: 
+```bash
+sudo yum groupremove uhal
+```
+(Not necessary on a fresh CC7 installation, since there will not be any previous versions installed). We then install the appropriate YUM repo file into `/etc/yum.repos.d/ipbus-sw.repo`.
+```bash
+sudo curl http://ipbus.web.cern.ch/ipbus/doc/user/html/_downloads/ipbus-sw.centos7.x86_64.repo -o /etc/yum.repos.d/ipbus-sw.repo
+```
+This allows us to install and upgrade uHAL with the YUM package manager, which we do next:
+```bash
+sudo yum clean all
+sudo yum groupinstall uhal
+```
+All uHAL software should now be installed. For things to work correctly, you will need to update the `LD_LIBRARY_PATH` shell variable to point to `/opt/cactus`. To have this done automatically when you open a new shell, add the line
+```bash
+export LD_LIBRARY_PATH=/opt/cactus/lib:$LD_LIBRARY_PATH
+```
+to the bottom of your `~/.bashrc`.
