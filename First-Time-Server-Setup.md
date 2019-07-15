@@ -13,6 +13,9 @@ I was having trouble getting CERN CentOS 7 to install with all the correct packa
 9. Once the computer is rebooted, you should select the CERN customizations. AFS/CVMFS are not necessary unless you would like them.
 10. Install system updates with the Software Update program.
 
+# Network Setup
+The server must have a specific IP address on the port where it connects to the DAQ electronics. In the network configuration utility, select the ethernet port you would like to use, and select the IPv4 tab. Give the port an IP address of `192.168.222.1` with a netmask of `255.255.255.0`. The rest can be left blank.
+
 # Software Installation
 ## uHAL
 The DAQ software relies heavily on [IPBus](https://ipbus.web.cern.ch/ipbus/), a library to communicate with FPGA-based hardware over Ethernet. The IPBus software is installed as the uHAL library. I will lay out the instructions given on the [installation page](https://ipbus.web.cern.ch/ipbus/doc/user/html/software/installation.html) of their User's Guide.
@@ -35,3 +38,18 @@ All uHAL software should now be installed. For things to work correctly, you wil
 export LD_LIBRARY_PATH=/opt/cactus/lib:$LD_LIBRARY_PATH
 ```
 to the bottom of your `~/.bashrc`. Either open a new shell or run `source ~/.bashrc` to get this updated environment variable.
+
+## Python
+### Python 2
+We'll first need python's pip package installer to install some required packages:
+```bash
+sudo yum install python-pip
+```
+and upgrade it:
+```bash
+sudo -H pip install --upgrade pip
+```
+We can now install the numpy, h5py, and tqdm packages that are required by the DAQ:
+```bash
+sudo -H pip install numpy h5py tqdm
+```
