@@ -66,3 +66,13 @@ We can now install the numpy, h5py, and tqdm packages that are required by the D
 ```bash
 sudo -H pip install numpy pandas h5py tqdm
 ```
+
+### Python 3
+Python 3 is used for the data unpacking and analysis. We first install Python 3.6 and the corresponding pip:
+```bash
+sudo yum install python36 python36-pip
+```
+You can install packages for Python 3 by running `pip3`. We do NOT upgrade pip3, since doing so would overwrite `/usr/local/bin/pip` for some reason, so you would only be able to access Python 2's pip via `pip2`. Next, install some utilities for data analysis:
+```bash
+sudo -H pip3 install numpy h5py tqdm matplotlib
+```
