@@ -78,6 +78,3 @@ You can install packages for Python 3 by running `pip3`. We do NOT upgrade pip3,
 sudo -H pip3 install numpy h5py tqdm matplotlib
 ```
 The unpacker/analysis scripts expect Python 3 installed at `/usr/bin/python3`.
-
-# DAQ RPi Setup
-See the [README](https://github.com/UMN-CMS/HGCal-RPi/tree/umn-cosmic) for the umn-cosmic branch of the HGCal-RPi git repository.
