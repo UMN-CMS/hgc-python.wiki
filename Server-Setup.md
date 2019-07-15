@@ -32,4 +32,4 @@ All uHAL software should now be installed. For things to work correctly, you wil
 ```bash
 export LD_LIBRARY_PATH=/opt/cactus/lib:$LD_LIBRARY_PATH
 ```
-to the bottom of your `~/.bashrc`.
+to the bottom of your `~/.bashrc`. Either open a new shell or run `source ~/.bashrc` to get this updated environment variable.
