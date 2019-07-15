@@ -11,6 +11,7 @@ I was having trouble getting CERN CentOS 7 to install with all the correct packa
 7. Choose the Software Selection. You want a "GNOME Desktop" basic environment. Make sure you also install the "Development Tools" add-on. The others are optional, but CERN EOS and CVMFS can be useful if you want access to those storage areas.
 8. Begin the installation. You will then set the root password, and create users.
 9. Once the computer is rebooted, you should select the CERN customizations. AFS/CVMFS are not necessary unless you would like them.
+10. Install system updates with the Software Update program.
 
 # Software Installation
 ## uHAL
