@@ -28,7 +28,7 @@ This allows us to install and upgrade uHAL with the YUM package manager, which w
 sudo yum clean all
 sudo yum groupinstall uhal
 ```
-All uHAL software should now be installed. For things to work correctly, you will need to update the `LD_LIBRARY_PATH` shell variable to point to `/opt/cactus`. To have this done automatically when you open a new shell, add the line
+All uHAL software should now be installed. For things to work correctly, you will need to update the `LD_LIBRARY_PATH` shell variable to point to `/opt/cactus/lib`. To have this done automatically when you open a new shell, add the line
 ```bash
 export LD_LIBRARY_PATH=/opt/cactus/lib:$LD_LIBRARY_PATH
 ```
