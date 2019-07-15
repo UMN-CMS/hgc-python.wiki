@@ -54,7 +54,7 @@ parallel --bibtex
 
 ## Python
 ### Python 2
-We'll first need python's pip package installer to install some required packages:
+Python 2 is only used for the actual DAQ software and the electronic map generation scripts. We'll first need python's pip package installer to install some required packages:
 ```bash
 sudo yum install python-pip
 ```
@@ -62,7 +62,7 @@ and upgrade it:
 ```bash
 sudo -H pip install --upgrade pip
 ```
-We can now install the numpy, h5py, and tqdm packages that are required by the DAQ:
+We can now install the numpy, h5py, and tqdm packages that are required by the DAQ, and pandas for the emap scripts:
 ```bash
-sudo -H pip install numpy h5py tqdm
+sudo -H pip install numpy pandas h5py tqdm
 ```
