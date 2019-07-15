@@ -44,6 +44,12 @@ The GNU Parallel program is used to batch-execute ssh commands simultaneously:
 ```bash
 sudo yum install parallel
 ```
+The parallel program prints a statement when you try to run it that tells you to cite it in papers.
+So, if you make a paper with this data, please cite!
+You can silence the message with:
+```bash
+parallel --bibtex
+```
 
 ## Python
 ### Python 2
