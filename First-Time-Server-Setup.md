@@ -40,6 +40,7 @@ export LD_LIBRARY_PATH=/opt/cactus/lib:$LD_LIBRARY_PATH
 to the bottom of your `~/.bashrc`. Either open a new shell or run `source ~/.bashrc` to get this updated environment variable.
 
 ## System Utilities
+## GNU Parallel
 The GNU Parallel program is used to batch-execute ssh commands simultaneously:
 ```bash
 sudo yum install parallel
