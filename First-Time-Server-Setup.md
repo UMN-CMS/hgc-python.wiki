@@ -84,6 +84,7 @@ The unpacker/analysis scripts expect Python 3 installed at `/usr/bin/python3`, w
 All the software required for the DAQ to run should now be installed.
 We next download the DAQ and analysis software.
 1. Clone this git repository to your desired location (say, `~/cosmic-daq`)
+   * Make the directories `data/raw`, `data/unpacked`, and `data/reco` inside the repository for data storage. These are the default paths for the DAQ and analysis scripts. You can move these directories to other locations, but you will have to pass those directories as arguments to the scripts (or modify the default location within the scripts).
 2. Clone the [HGCal-RPi](https://github.com/UMN-CMS/HGCal-RPi) repository inside the `extern/` directory.
    * Checkout the branch used for the cosmic stand with `git checkout umn-cosmic`. If you are using a different setup, refer to the setup instructions on the README of the master branch.
    * For detailed usage instructions, refer to the README of the master branch. There is a basic set of instructions on the [Running the DAQ]() wiki page.
