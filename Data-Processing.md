@@ -13,6 +13,7 @@ The reconstructed data can then be used for data analysis.
 
 # Data Analysis
 An example data analyzer `exampleAnalyzer.py` is provided. This produces a 2-dimensional histogram of the low gain ADC waveforms (after common mode subtraction) using all events in `data/reco/run1.reco.npz`. For a 1000 event run on a dummy sensor, the output looks like:
+![2-D Waveform Histogram](https://github.com/UMN-CMS/hgc-python/wiki/run1_waveforms.png)
 
 # Data Format
 ## Raw
