@@ -66,7 +66,7 @@ We can now install the numpy, h5py, and tqdm packages that are required by the D
 ```bash
 sudo -H pip install numpy pandas h5py tqdm
 ```
-The DAQ script assumes Python 2 is installed at `/usr/bin/python`
+The DAQ script assumes Python 2 is installed at `/usr/bin/python`, which is the default installation location.
 
 ### Python 3
 Python 3 is used for the data unpacking and analysis. We first install Python 3.6 and the corresponding pip:
@@ -77,4 +77,14 @@ You can install packages for Python 3 by running `pip3`. We do NOT upgrade pip3,
 ```bash
 sudo -H pip3 install numpy h5py tqdm matplotlib
 ```
-The unpacker/analysis scripts expect Python 3 installed at `/usr/bin/python3`.
+The unpacker/analysis scripts expect Python 3 installed at `/usr/bin/python3`, which is the default installation location when using YUM.
+
+# DAQ Installation
+All the software required for the DAQ to run should now be installed.
+We next download the DAQ and analysis software.
+1. Clone this git repository to your desired location (say, `~/cosmic-daq`)
+2. Clone the [HGCal-RPi](https://github.com/UMN-CMS/HGCal-RPi) repository inside the `extern/` directory.
+   * Checkout the branch used for the cosmic stand with `git checkout umn-cosmic`. If you are using a different setup, refer to the setup instructions on the README of the master branch.
+   * For detailed usage instructions, refer to the README of the master branch. There is a basic set of instructions on the [Running the DAQ]() wiki page.
+3. Clone the [HGCAL-TB-emaps](https://github.com/UMN-CMS/HGCAL-TB-emaps) repository inside the `extern/` directory.
+   * Refer to the README for usage instructions. The files `json_emaps/cosmicstand_2layer*` files have been created for basic 2 layer setup testing. These will have to be updated with the correct layer distances and rotation for the actual cosmic stand setup.
