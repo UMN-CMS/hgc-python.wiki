@@ -70,8 +70,32 @@ An example data analyzer `exampleAnalyzer.py` is provided. This produces a 2-dim
 
 # Data Format
 ## Raw
-Each hexaboard contains four SKIROCs (chips). Each of these chips reads out 64 channels (of which only the even-numbered are connected to a cell).
+Each hexaboard contains four SKIROCs (chips). Each of these chips reads out 64 channels (of which only the even-numbered are connected to a cell). The raw data from these chips is processed by the MAX10 FPGA on the hexaboard, and sent out. This data is collected from all chips and sent into the main FIFO on the readout board. This FIFO is 32 bits 'wide', with one bit for each possible connected skiroc. The data in the FIFO is formatted as follows (the 32 bit words that are read from the FIFO are vertically oriented):
 ![FIFO Memory Mapping](https://github.com/UMN-CMS/hgc-python/wiki/fifo_memory.png)
-![SKIROC Memory Mapping](https://github.com/UMN-CMS/hgc-python/wiki/skiroc_memory.png)
+The FIFO header bits are `1` if there is a connected skiroc in that spot, and `0` otherwise. The 30784 words in the FIFO are read out with the header coming first (the MSB of the FIFO words are on top).
+Each set of four skiroc bitstreams corresponds to one hexaboard. The top port of the readout board corresponds to the four least significant bits in the FIFO (the bottom four rows in the above diagram).
+
+`IPBusDAQ.py` collects these 'blocks' of 30785 32-bit words, compresses them, and writes them to disk. No processing is done to extract the skiroc data - that is done in the unpacking step.
+
 ## Unpacked
+ The data for one chip coming out of the MAX10 is formatted as follows:
+![SKIROC Memory Mapping](https://github.com/UMN-CMS/hgc-python/wiki/skiroc_memory.png)
+The goal of the unpacker is to 'unpack' the raw blocks written by the DAQ into a manageable data structure containing the data recorded by the skiroc.
+
+The unpacker first extracts the data (4 bits * 30795 bits) for one hexaboard from the block and drops the header:
+```python
+hxData = ((block>>hx) & 0xf)[1:]
+```
+It then looks at the data from each individual skiroc. Looking at the SKIROC Memory Mapping, we see the SKIROC data is a set of 1924 16-bit words.
+The unpacker extracts the data from one skiroc, and reshapes it into a 1924*16 array - one entry for each bit:
+```python
+skiBits = ((hxData>>ski) & 0x1).reshape((1924,16))
+```
+which then gets bitwise OR'd together to form the final 16-bit words:
+```python
+# FIFO bits are MSB first, so we must fill the word from left to right (15-bitidx)
+for bitidx in range(16):
+    skiWords[ski,:] |= skiBits[:,bitidx] << (15-bitidx)
+```
+
 ## Reco
