@@ -98,4 +98,32 @@ for bitidx in range(16):
     skiWords[ski,:] |= skiBits[:,bitidx] << (15-bitidx)
 ```
 
+The data from each channel is then formatted into an array of custom `chanType` elements:
+```python
+chanType = np.dtype([
+        ('hg_adc', 'u2', (13,)), ('hg_adc_hit', '?', (13,)),
+        ('lg_adc', 'u2', (13,)), ('lg_adc_hit', '?', (13,)),
+        ('toa_fall', 'u2'), ('toa_fall_hit', '?'),
+        ('toa_rise', 'u2'), ('toa_rise_hit', '?'),
+        ('tot_slow', 'u2'), ('tot_slow_hit', '?'),
+        ('tot_fast', 'u2'), ('tot_fast_hit', '?'),
+    ])
+```
+The data from all channels for one skiroc are combined into an array of `chipType` objects, along with the chip-specific data:
+```python
+chipType = np.dtype([
+        ('chan', chanType, (64,)), # 64 channels per skiroc
+        ('roll_position', 'u2'),
+        ('global_ts', 'u4'),
+        ('chip_id', 'u1'),
+    ])
+```
+And finally the data from the chips is combined into an array of `hexbdType` objects:
+```python
+hexbdType = np.dtype([
+        ('chip', chipType, (4,)), # 4 skirocs per hexbd
+        ('index', 'u1'),
+    ])
+```
+
 ## Reco
