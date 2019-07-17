@@ -87,7 +87,7 @@ The unpacker first extracts the data (4 bits * 30795 bits) for one hexaboard fro
 hxData = ((block>>hx) & 0xf)[1:]
 ```
 It then looks at the data from each individual skiroc. Looking at the SKIROC Memory Mapping, we see the SKIROC data is a set of 1924 16-bit words.
-The unpacker extracts the data from one skiroc, and reshapes it into a 1924*16 array - one entry for each bit:
+The unpacker extracts the data from one skiroc `ski`, and reshapes it into a 1924*16 array - one entry for each bit:
 ```python
 skiBits = ((hxData>>ski) & 0x1).reshape((1924,16))
 ```
