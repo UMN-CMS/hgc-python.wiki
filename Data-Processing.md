@@ -70,5 +70,8 @@ An example data analyzer `exampleAnalyzer.py` is provided. This produces a 2-dim
 
 # Data Format
 ## Raw
+Each hexaboard contains four SKIROCs (chips). Each of these chips reads out 64 channels (of which only the even-numbered are connected to a cell).
+![FIFO Memory Mapping](https://github.com/UMN-CMS/hgc-python/wiki/fifo_memory.png)
+![SKIROC Memory Mapping](https://github.com/UMN-CMS/hgc-python/wiki/skiroc_memory.png)
 ## Unpacked
 ## Reco
