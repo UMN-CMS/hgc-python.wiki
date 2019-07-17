@@ -18,7 +18,7 @@ total:	2 hexbds
 ```
 The `piR10` line will change depending on the hardware setup you have. One line will be printed for each active readout board. In the current case, we have one readout board with Raspberry Pi `piR10`, with two hexaboards connected on the top two ports.
 
-If you see the correct number of readout boards and hexaboards, the `./reset` script worked correctly. Refer to the HGCal-RPi github page for more instructions (there is a small set of cosmic stand specific instructions in the README of the `umn-cosmic` branch)
+If you see the correct number of readout boards and hexaboards, the `./reset` script worked correctly. Refer to the [HGCal-RPi README](https://github.com/UMN-CMS/HGCal-RPi) for more instructions (there is a small set of cosmic stand specific instructions in the README of the `umn-cosmic` branch)
 
 ## Taking Data
 Once the hardware has been started, you can begin taking data with the `IPBusDAQ.py` script.
