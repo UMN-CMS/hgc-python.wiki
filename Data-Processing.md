@@ -13,10 +13,10 @@ The reconstructed data can then be used for data analysis.
 
 # Data Analysis
 ## Event Data
-The event data is stored in the `event_data` array inside the reco file:
+The event data is stored in the `reco_events` array inside the reco file:
 ```python
 recoFile = np.load(recoFileName, allow_pickle=True)
-eventData = recoFile['event_data']
+eventData = recoFile['reco_events']
 ```
 You can loop over this array and access each event's data with the typical python loop syntax:
 ```python
