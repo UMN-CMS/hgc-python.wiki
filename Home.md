@@ -11,8 +11,8 @@ This page provides instructions on getting the DAQ script running and recording 
 
 This page describes the analysis chain and the data formats used.
 
-### Cosmic Stand Setup
-[Cosmic Stand Setup](https://github.com/UMN-CMS/hgc-python/wiki/Cosmic-Stand-Setup)
+### Cosmic Stand DAQ Setup
+[Cosmic Stand DAQ Setup](https://github.com/UMN-CMS/hgc-python/wiki/Cosmic-Stand-DAQ-Setup)
 
 This page is intended for use to get a cosmic stand setup running.
 
