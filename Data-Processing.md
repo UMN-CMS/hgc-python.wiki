@@ -183,3 +183,4 @@ ts_value = scaToTS[sca_value]
 The `adc_array_ts` value is in order of time samples, so it is in order temporally. Each time sample is 25ns apart.
 
 ### Data Formatting
+The reconstructor also formats the data into a set of arrays. Each hit has a number of properties (position, ADC counts, etc...); per event, there is one array for each of these properties. See the (data analysis section)[#Data-Analysis] for more information.
